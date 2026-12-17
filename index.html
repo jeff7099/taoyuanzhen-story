@@ -207,7 +207,7 @@ table.price td:first-child::before{content:""}
 <div class="hero-txt"><div class="in">
 <p class="kicker">成人悬疑剧・单集约 50 分钟</p>
 <h1>桃源镇没有秘密（暂定）</h1>
-<p class="sub">最新版号：v2026.12.17.7｜修改日期：2026-12-17 13:56</p>
+<p class="sub">最新版号：v2026.12.17.8｜修改日期：2026-12-17 14:05</p>
 <p class="sub">里长竞选前两周，群组里开始出现只有当事人看得懂的性爱照片/影片，全镇心虚的人，一个一个被逼进温泉旅馆的蒙面竞标。</p>
 </div></div>
 </section>
@@ -363,25 +363,6 @@ var ACTS = [
   "title": "证据一块一块丢",
   "mins": "约 25 分钟・第 5～12 场",
   "scenes": [
-   {
-    "n": 0,
-    "title": "这一幕的节奏",
-    "paras": [
-     {
-      "t": "接下来一周，节奏固定：群组丢一块只有当事人看得懂的线索 → 当事人自己私聊管理员、被开价 → 私下崩溃、互相猜忌。\n\n外遇照常进行，但每场床戏都是一场审讯：每个人继续见面的理由都不同，有人想套话，有人想确认对方是不是共犯，有人只是停不下来。",
-      "notes": [
-       [
-        "关系",
-        "到这里已揭露的台面下关系：里长助理何佩玲（里长的姘头）、里长夫人美娟（教练阿凯的情人）。后面每揭露一段关系，人物名字后面就会多一个括弧标注。"
-       ],
-       [
-        "环境",
-        "温泉旅馆是大家最常出入、也最容易被撞见的地方：泡温泉很正常，跟谁一起来才不正常。"
-       ]
-      ]
-     }
-    ]
-   },
    {
     "n": 5,
     "title": "里长夫人美娟（教练阿凯的情人） × 教练阿凯（里长夫人的情人），私人汤屋",
@@ -896,7 +877,7 @@ sendAnnotation(id,anno).then(function(ok){
 sending=false;
 if(ok){
 save.textContent="已送出"; save.disabled=true;
-toast("已送出，Jeff 会在信箱收到这则标注。");
+toast("已送出。");
 setTimeout(function(){if(!sending)resetSaveBtn();},2000);
 }else{
 resetSaveBtn();
@@ -960,7 +941,7 @@ var arr=annotations[id];
 for(var i=0;i<arr.length;i++){
 if(arr[i].uid===uid&&arr[i].status!=="sending"){
 sendAnnotation(id,arr[i]).then(function(ok){
-toast(ok?"已送出，Jeff 会在信箱收到这则标注。":"还是送不出去，标注已保留，请稍后再按重送。");
+toast(ok?"已送出。":"还是送不出去，标注已保留，请稍后再按重送。");
 });
 return;
 }
@@ -1046,7 +1027,7 @@ lines.push("");
 return lines.join("\n").trim();
 }
 function copyText(txt){
-function done(){toast("已复制全部标注（备援用，标注已直接送到信箱）。");}
+function done(){toast("已复制全部标注。");}
 function fallback(){
 var ta=document.createElement("textarea");
 ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0";
