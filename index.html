@@ -207,7 +207,7 @@ table.price td:first-child::before{content:""}
 <div class="hero-txt"><div class="in">
 <p class="kicker">成人悬疑剧・单集约 50 分钟</p>
 <h1>桃源镇没有秘密（暂定）</h1>
-<p class="sub">最新版号：v2026.12.17.15｜修改日期：2026-12-17 15:06</p>
+<p class="sub">最新版号：v2026.12.17.16｜修改日期：2026-12-17 15:09</p>
 <p class="sub">里长竞选前两周，群组里开始出现只有当事人看得懂的性爱照片/影片，全镇心虚的人，一个一个被逼进温泉旅馆的蒙面竞标。</p>
 </div></div>
 </section>
@@ -1001,6 +1001,31 @@ for(var k in annotations){annotations[k].forEach(function(a){if(a.status!=="sent
 if(unsent){e.preventDefault();e.returnValue="";}
 });
 refreshCounts();
+/* 新版提醒：每 60 秒檢查一次版號，有新版就跳出橫幅請讀者重整 */
+(function(){
+var m=document.body.innerHTML.match(/最新版号：(v[\d.]+)/);
+var cur=m?m[1]:null;
+if(!cur||location.protocol.indexOf("http")!==0)return;
+var shown=false;
+function check(){
+fetch(location.pathname+"?check="+Date.now(),{cache:"no-store"}).then(function(r){return r.text();}).then(function(html){
+var mm=html.match(/最新版号：(v[\d.]+)/);
+if(mm&&mm[1]!==cur&&!shown){
+shown=true;
+var bar=document.createElement("div");
+bar.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;background:#1c1917;color:#fff;padding:12px 18px;border-radius:999px;font-size:15px;box-shadow:0 6px 24px rgba(0,0,0,.35);display:flex;gap:12px;align-items:center;max-width:92vw";
+bar.innerHTML="<span>有新版本（"+mm[1]+"），请刷新页面</span>";
+var btn=document.createElement("button");
+btn.textContent="立即刷新";
+btn.style.cssText="background:#e8b34b;color:#1c1917;border:0;border-radius:999px;padding:6px 14px;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap";
+btn.onclick=function(){location.reload();};
+bar.appendChild(btn);
+document.body.appendChild(bar);
+}
+}).catch(function(){});
+}
+setInterval(check,60000);
+})();
 </script>
 </body>
 </html>
