@@ -207,7 +207,7 @@ table.price td:first-child::before{content:""}
 <div class="hero-txt"><div class="in">
 <p class="kicker">成人悬疑剧・单集约 50 分钟</p>
 <h1>桃源镇没有秘密（暂定）</h1>
-<p class="sub">最新版号：v2026.12.17.10｜修改日期：2026-12-17 14:14</p>
+<p class="sub">最新版号：v2026.12.17.11｜修改日期：2026-12-17 14:24</p>
 <p class="sub">里长竞选前两周，群组里开始出现只有当事人看得懂的性爱照片/影片，全镇心虚的人，一个一个被逼进温泉旅馆的蒙面竞标。</p>
 </div></div>
 </section>
@@ -681,7 +681,7 @@ notes:[["待讨论","竞标规则目前是“量身底价＋三轮出价（钱�
 /* ============ 状态（按确认后直接送到信箱，清单保留送出状态） ============ */
 var annotations = {};
 var unitMeta = {};
-var myName = "";
+var myName = ""; try{ myName = localStorage.getItem("taoyuanzhen-annotator-name")||""; }catch(e){}
 var uidSeq = 0;
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -711,7 +711,7 @@ unit.innerHTML =
 + '<button type="button" class="type-btn sel-q" data-type="提问">提问</button>'
 + '<button type="button" class="type-btn" data-type="修改建议">修改建议</button>'
 + '</div>'
-+ '<input type="text" class="f-name" placeholder="你的名字（让大家知道是谁问的）" autocomplete="name">'
++ '<input type="text" class="f-name" placeholder="你的名字（让大家知道是谁问的）" autocomplete="name" value="'+esc(myName)+'">'
 + '<textarea class="f-text" placeholder="写下你的疑问或修改想法……"></textarea>'
 + '<div class="row"><button type="submit" class="save-btn" disabled>确认送出</button>'
 + '<span class="form-note">按确认后直接送出，不用再按其他送出。</span></div>'
@@ -750,7 +750,7 @@ textIn.addEventListener("input",function(){if(!sending)resetSaveBtn();});
 unit.querySelector(".anno-form").addEventListener("submit",function(e){
 e.preventDefault();
 var text=textIn.value.trim(); if(!text||sending)return;
-myName=nameIn.value.trim()||myName;
+myName=nameIn.value.trim()||myName; try{ if(myName) localStorage.setItem("taoyuanzhen-annotator-name",myName); }catch(e){} document.querySelectorAll(".f-name").forEach(function(i){ if(myName) i.value=myName;});
 if(!annotations[id])annotations[id]=[];
 var anno={type:type,name:myName,text:text,ts:Date.now(),uid:++uidSeq,status:"sending"};
 annotations[id].push(anno);
