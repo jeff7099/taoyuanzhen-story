@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>桃源镇没有秘密｜完整故事</title>
-<meta name="description" content="《桃源镇没有秘密》完整故事：先读故事，每段旁边可看设定说明，也可直接标注提问与修改建议。">
+<meta name="description" content="《桃源镇没有秘密》完整故事：先读故事，每段旁边可看设定说明，也可直接标注。">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -207,14 +207,14 @@ table.price td:first-child::before{content:""}
 <div class="hero-txt"><div class="in">
 <p class="kicker">成人悬疑剧・单集约 50 分钟</p>
 <h1>桃源镇没有秘密（暂定）</h1>
-<p class="sub">最新版号：v2026.12.17.11｜修改日期：2026-12-17 14:24</p>
+<p class="sub">最新版号：v2026.12.17.12｜修改日期：2026-12-17 14:26</p>
 <p class="sub">里长竞选前两周，群组里开始出现只有当事人看得懂的性爱照片/影片，全镇心虚的人，一个一个被逼进温泉旅馆的蒙面竞标。</p>
 </div></div>
 </section>
 
 <main class="wrap">
 <section class="howto">
-<p>每段旁的「说明」是人物与环境设定；有疑问或想改的地方，点「提问与修改建议」标注即可。</p>
+<p>每段旁的「说明」是人物与环境设定；有疑问或想改的地方，点「标注」写下疑问或修改建议即可。</p>
 <nav class="actnav" aria-label="章节">
 <a href="#act1">第一幕：造势日</a>
 <a href="#act2">第二幕：证据一块一块丢</a>
@@ -229,7 +229,7 @@ table.price td:first-child::before{content:""}
 
 <section class="appendix" id="appendix">
 <h2>附录：人物与设定</h2>
-<p class="lead">读完故事再看这里。每个区块一样可以标注提问与修改建议。</p>
+<p class="lead">读完故事再看这里。每个区块一样可以标注。</p>
 <div id="appendix-blocks"></div>
 </section>
 </main>
@@ -298,7 +298,7 @@ var ACTS = [
     "title": "LINE 社群“桃源镇大小事”",
     "paras": [
      {
-      "t": "LINE 社群“桃源镇大小事”跳出一张照片：汤屋置物柜钥匙，配文“有人掉了吗”。\n\n里长夫人美娟（教练阿凯的情人）和教练阿凯（里长夫人的情人）私下互相质问，是不是对方丢的。\n\n里长国栋在群组实名公告：“没事不要乱传东西到群组，以免造成大家困扰。”\n\n当晚，里长夫人美娟私聊管理员账号。对方只回了一个时间：她和教练阿凯固定进汤屋的时间。对方没有开价。",
+      "t": "LINE 社群“桃源镇大小事”平常什么都有人传：早安图、寻物、广告、转传影片，公私不分。\n\n这天跳出一张照片：汤屋置物柜钥匙，钥匙牌上刻着房号，配文“有人掉了吗”。那个房号，是里长夫人美娟（教练阿凯的情人）和教练阿凯（里长夫人的情人）每次固定用的同一间。两人私下互相质问，是不是对方丢的。\n\n里长国栋在群组实名公告：“群组是公告镇内事务用的，没事不要乱传东西，以免造成大家困扰。”\n\n当晚，里长夫人美娟私聊管理员账号。对方只回了一个时间：她和教练阿凯固定进汤屋的时间。对方没有开价。",
       "notes": [
        [
         "环境",
@@ -700,16 +700,14 @@ unit.innerHTML =
 '<div class="body">'+bodyHTML+'</div>'
 +'<div class="rail">'
 + '<button type="button" class="btn-notes" aria-expanded="false"><span class="dot"></span>说明</button>'
-+ '<button type="button" class="ask btn-ask" aria-expanded="false"><span class="dot"></span>提问与修改建议<span class="n"></span></button>'
++ '<button type="button" class="ask btn-ask" aria-expanded="false"><span class="dot"></span>标注<span class="n"></span></button>'
 +'</div>'
 +'<div class="panel notes"><h4>说 明</h4>'+notesHTML+'</div>'
-+'<div class="panel ask"><h4>提问与修改建议</h4>'
-+ '<p class="hint">针对上面这一段：有疑问选“提问”，想改选“修改建议”，写完按“确认送出”。</p>'
++'<div class="panel ask"><h4>标注</h4>'
++ '<p class="hint">针对上面这一段，写下疑问或修改建议，按“确认送出”。</p>'
 + '<div class="anno-list"></div>'
 + '<form class="anno-form">'
 + '<div class="type-row" role="group" aria-label="标注类型">'
-+ '<button type="button" class="type-btn sel-q" data-type="提问">提问</button>'
-+ '<button type="button" class="type-btn" data-type="修改建议">修改建议</button>'
 + '</div>'
 + '<input type="text" class="f-name" placeholder="你的名字（让大家知道是谁问的）" autocomplete="name" value="'+esc(myName)+'">'
 + '<textarea class="f-text" placeholder="写下你的疑问或修改想法……"></textarea>'
@@ -734,7 +732,7 @@ if(!open && pan===panA){var ta=unit.querySelector(".f-text"); if(ta) setTimeout(
 btnN.addEventListener("click",function(){toggle(btnN,panN,btnA,panA);});
 btnA.addEventListener("click",function(){toggle(btnA,panA,btnN,panN);});
 
-var type="提问";
+var type="标注";
 var typeBtns=unit.querySelectorAll(".type-btn");
 typeBtns.forEach(function(b){
 b.addEventListener("click",function(){
@@ -925,7 +923,7 @@ navigator.clipboard.writeText(txt).then(done,fallback);
 }else fallback();
 }
 function doCopy(){
-if(!totalCount()){toast("还没有标注。读到有疑问的段落，点“提问与修改建议”写下来。");return;}
+if(!totalCount()){toast("还没有标注。读到有疑问的段落，点“标注”写下来。");return;}
 copyText(exportText());
 }
 document.getElementById("copyTop").addEventListener("click",doCopy);
@@ -945,7 +943,7 @@ var overlay=document.getElementById("overlay");
 function renderSummary(){
 var box=document.getElementById("summaryList");
 if(!totalCount()){
-box.innerHTML='<div class="empty">还没有标注。<br>读到有疑问或想改的段落，点那段旁边的“提问与修改建议”。</div>';
+box.innerHTML='<div class="empty">还没有标注。<br>读到有疑问或想改的段落，点那段旁边的“标注”。</div>';
 return;
 }
 var html="";
